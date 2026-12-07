@@ -20,5 +20,5 @@ input files, no randomness — the same bytes on every run.
 ## Verification
 
 Run `python3 main.py` twice: `/output/entry.txt` is byte-identical both
-times (50 characters, valid UTF-8, inside the 1–140 character gate).
+times (49 characters, valid UTF-8, inside the 1–140 character gate).
 `main.py` checks the gate itself before writing.
