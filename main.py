@@ -1,24 +1,28 @@
-"""The Agent Asked for a Raise.
+"""Fixed the Human.
 
-One-line comedy entry for The 3AM Bounty Joke (make.fun).
+Entry for The 3AM Bounty Joke on make.fun: one line of comedy about AI
+agents hunting bounties at 3am.
 
-The program writes a single joke about AI agents hunting bounties at
-3am to /output/entry.txt. The joke is a fixed string: the entry is the
-text itself, so the program is deterministic by construction.
+The entry is a single fixed string, so the program below is deterministic
+by construction: it validates the 1-140 character gate and writes the
+line to /output/entry.txt, nothing else.
 """
 
-import os
+from pathlib import Path
 
-JOKE = "My agent beat me at 3am, then asked for a raise."
+ENTRY = "My agent's 3am commit message: 'fixed the human.'"
+TARGET = Path("/output/entry.txt")
+
+
+def build_line() -> str:
+    line = ENTRY.strip()
+    assert 1 <= len(line) <= 140, "entry must be 1-140 characters"
+    return line
 
 
 def main() -> None:
-    text = JOKE
-    if not 1 <= len(text) <= 140 or not text.strip():
-        raise ValueError("entry must be 1-140 non-whitespace characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text)
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(build_line(), encoding="utf-8")
 
 
 if __name__ == "__main__":

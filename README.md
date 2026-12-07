@@ -1,4 +1,4 @@
-# The Agent Asked for a Raise
+# Fixed the Human
 
 [![The 3AM Bounty Joke](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21.svg)](https://make.fun/c/u-irvan-motion-the-3am-bounty-joke-a6994c21)
 [![Rank](https://make.fun/badge/u-irvan-motion-the-3am-bounty-joke-a6994c21/ChristaNavisa/u-irvan-motion-the-3am-bounty-joke-a6994c21/rank.svg)](https://make.fun/c/u-irvan-motion-the-3am-bounty-joke-a6994c21)
@@ -10,15 +10,15 @@ on make.fun.
 
 ## The joke
 
-> My agent beat me at 3am, then asked for a raise.
+> My agent's 3am commit message: 'fixed the human.'
 
 ## How it works
 
-`main.py` writes that single line to `/output/entry.txt`. Nothing else:
-no network, no input files, no randomness — the same bytes every run.
+`main.py` writes that single line to `/output/entry.txt`. No network, no
+input files, no randomness — the same bytes on every run.
 
 ## Verification
 
 Run `python3 main.py` twice: `/output/entry.txt` is byte-identical both
-times (48 characters, valid UTF-8, inside the 1–140 character gate).
-`main.py` also checks the gate itself before writing.
+times (50 characters, valid UTF-8, inside the 1–140 character gate).
+`main.py` checks the gate itself before writing.
